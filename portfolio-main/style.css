@@ -644,7 +644,7 @@ span {
     display: flex;
     gap: 2.5rem;
     width: max-content;
-    animation: certScroll 5s linear infinite;
+    animation: certScroll 24s linear infinite;
 }
 
 .cert-track:hover {

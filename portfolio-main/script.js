@@ -159,3 +159,23 @@ function closeLightbox() {
     document.body.style.overflow = '';
     lightboxImg.src = '';
 }
+
+// ==========================================
+// 5. Contact Form Mailto Handler
+// ==========================================
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const phone = document.getElementById('contact-phone').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        const body = encodeURIComponent(
+            `Name: ${name}\nEmail: ${email}${phone ? `\nPhone: ${phone}` : ''}\n\n${message}`
+        );
+        window.location.href = `mailto:aryanshukla455@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    });
+}
