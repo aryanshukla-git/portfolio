@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store
+
+# Cloned third-party upstream repositories (re-clone via AGENTS.md)
+integrations/*/
+!integrations/start_voicestudio.bat

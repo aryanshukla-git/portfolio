@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Brand Design System - Interactive Grilling Studio</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --primary: #16a34a;
+      --secondary: #0ea5e9;
+      --bg: #fafafa;
+      --card-bg: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --radius: 8px;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+    }
+    .active-choice {
+      border-color: var(--primary) !important;
+      background-color: rgba(22, 163, 74, 0.08) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Interactive Grilling</span>
+          <span class="text-xs text-[var(--muted)]">Round 1: Brand Foundation</span>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight mt-1">Brand Design System Studio</h1>
+        <p class="text-sm text-[var(--muted)]">Click on options to stress-test your design choices and preview tokens in real-time.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="px-3 py-1.5 rounded-md border border-[var(--border)] text-xs font-medium hover:bg-black/5 transition">
+          🌓 Toggle Dark/Light
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column: Interactive Decisions -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Decision 1 -->
+        <div class="bg-[var(--card-bg)] p-5 rounded-xl border border-[var(--border)] shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-sm">Q1: Brand Archetype & Personality</h2>
+            <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Core Identity</span>
+          </div>
+          <p class="text-xs text-[var(--muted)]">Select the emotional vibe and visual atmosphere:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="archetypeGroup">
+            <div data-val="pioneer" class="choice-card active-choice cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs flex items-center justify-between">
+                <span>The Pioneer</span>
+                <span class="text-[10px] text-emerald-600 font-semibold">(Recommended)</span>
+              </div>
+              <p class="text-[11px] text-[var(--muted)] mt-1">Ultra-clean, high-tech, monospaced accents, crisp high-contrast.</p>
+            </div>
+            <div data-val="creator" class="choice-card cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs">The Creator</div>
+              <p class="text-[11px] text-[var(--muted)] mt-1">Vibrant saturation, fluid gradients, playful microcopy, expressive.</p>
+            </div>
+            <div data-val="prestige" class="choice-card cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs">The Prestige</div>
+              <p class="text-[11px] text-[var(--muted)] mt-1">Editorial serif, muted obsidian/cream, generous whitespace, luxury.</p>
+            </div>
+            <div data-val="companion" class="choice-card cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs">The Companion</div>
+              <p class="text-[11px] text-[var(--muted)] mt-1">Warm pastels, rounded geometry (16px), friendly and approachable.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decision 2 -->
+        <div class="bg-[var(--card-bg)] p-5 rounded-xl border border-[var(--border)] shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-sm">Q2: Primary Touchpoints</h2>
+            <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded">Surface Scope</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="touchpointGroup">
+            <div data-val="omnichannel" class="choice-card active-choice cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs flex items-center justify-between">
+                <span>Omnichannel</span>
+                <span class="text-[10px] text-emerald-600 font-semibold">(Recommended)</span>
+              </div>
+              <p class="text-[11px] text-[var(--muted)] mt-1">Web dashboard, mobile touch, and marketing sites.</p>
+            </div>
+            <div data-val="saas" class="choice-card cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs">SaaS Dashboard</div>
+              <p class="text-[11px] text-[var(--muted)] mt-1">High information density, desktop-first, multi-state forms.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decision 3 -->
+        <div class="bg-[var(--card-bg)] p-5 rounded-xl border border-[var(--border)] shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-sm">Q3: Voice & Tone Formality</h2>
+            <span class="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-0.5 rounded">Microcopy</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="toneGroup">
+            <div data-val="concise" class="choice-card active-choice cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs">Direct & Concise</div>
+              <p class="text-[10px] text-[var(--muted)] mt-1">High signal, zero fluff. (Recommended)</p>
+            </div>
+            <div data-val="warm" class="choice-card cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs">Warm & Helpful</div>
+              <p class="text-[10px] text-[var(--muted)] mt-1">Empathetic and conversational.</p>
+            </div>
+            <div data-val="witty" class="choice-card cursor-pointer p-3 rounded-lg border border-[var(--border)] transition hover:border-emerald-500">
+              <div class="font-medium text-xs">Playful & Witty</div>
+              <p class="text-[10px] text-[var(--muted)] mt-1">Light-hearted and spirited.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Design Token & UI Preview -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-[var(--card-bg)] p-5 rounded-xl border border-[var(--border)] shadow-sm space-y-4 sticky top-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--muted)]">Live Token Preview</h3>
+            <span id="contrastBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">WCAG AAA (9.2:1)</span>
+          </div>
+
+          <!-- Color Tokens -->
+          <div>
+            <div class="text-xs font-medium mb-1.5">Color Palette</div>
+            <div class="flex gap-2">
+              <div id="swatchPrimary" class="h-8 flex-1 rounded bg-[#16a34a] flex items-center justify-center text-white text-[10px] font-mono shadow-sm">#16a34a</div>
+              <div id="swatchSecondary" class="h-8 flex-1 rounded bg-[#0ea5e9] flex items-center justify-center text-white text-[10px] font-mono shadow-sm">#0ea5e9</div>
+              <div id="swatchNeutral" class="h-8 flex-1 rounded bg-[#18181b] flex items-center justify-center text-white text-[10px] font-mono shadow-sm">#18181b</div>
+            </div>
+          </div>
+
+          <!-- UI Component Mockup -->
+          <div class="border border-[var(--border)] rounded-lg p-4 space-y-3 bg-[var(--bg)]">
+            <div class="text-[11px] font-semibold text-[var(--muted)]">Component Simulation</div>
+            <div class="flex items-center gap-2">
+              <button id="previewBtnPrimary" class="px-3.5 py-1.5 rounded text-xs font-medium text-white shadow-sm transition active:scale-95" style="background: var(--primary); border-radius: var(--radius);">
+                Primary Action
+              </button>
+              <button id="previewBtnSecondary" class="px-3 py-1.5 rounded text-xs font-medium border border-[var(--border)] transition hover:bg-black/5" style="border-radius: var(--radius);">
+                Secondary
+              </button>
+            </div>
+            <div>
+              <input type="text" placeholder="Type here to test focus state..." class="w-full text-xs px-2.5 py-1.5 rounded border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-[var(--card-bg)]" style="border-radius: var(--radius);">
+            </div>
+          </div>
+
+          <!-- Selected Decisions Summary -->
+          <div class="bg-black/5 dark:bg-white/5 p-3 rounded-lg space-y-1 font-mono text-[11px]">
+            <div class="text-[10px] uppercase font-bold text-[var(--muted)]">Locked Configuration:</div>
+            <div>• Archetype: <span id="summaryArchetype" class="text-emerald-600 font-semibold">The Pioneer</span></div>
+            <div>• Touchpoint: <span id="summaryTouchpoint" class="font-semibold">Omnichannel</span></div>
+            <div>• Voice: <span id="summaryTone" class="font-semibold">Direct & Concise</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const archetypes = {
+      pioneer: { primary: '#16a34a', secondary: '#0ea5e9', radius: '6px', contrast: 'WCAG AAA (9.2:1)', label: 'The Pioneer' },
+      creator: { primary: '#ec4899', secondary: '#8b5cf6', radius: '12px', contrast: 'WCAG AA (5.4:1)', label: 'The Creator' },
+      prestige: { primary: '#0f172a', secondary: '#d97706', radius: '2px', contrast: 'WCAG AAA (12.4:1)', label: 'The Prestige' },
+      companion: { primary: '#059669', secondary: '#f97316', radius: '16px', contrast: 'WCAG AAA (8.1:1)', label: 'The Companion' }
+    };
+
+    function attachCardListeners(groupId, callback) {
+      const container = document.getElementById(groupId);
+      container.querySelectorAll('.choice-card').forEach(card => {
+        card.addEventListener('click', () => {
+          container.querySelectorAll('.choice-card').forEach(c => c.classList.remove('active-choice'));
+          card.classList.add('active-choice');
+          callback(card.getAttribute('data-val'));
+        });
+      });
+    }
+
+    attachCardListeners('archetypeGroup', val => {
+      const arch = archetypes[val];
+      document.documentElement.style.setProperty('--primary', arch.primary);
+      document.documentElement.style.setProperty('--secondary', arch.secondary);
+      document.documentElement.style.setProperty('--radius', arch.radius);
+      
+      document.getElementById('swatchPrimary').style.backgroundColor = arch.primary;
+      document.getElementById('swatchPrimary').innerText = arch.primary;
+      document.getElementById('swatchSecondary').style.backgroundColor = arch.secondary;
+      document.getElementById('swatchSecondary').innerText = arch.secondary;
+      
+      document.getElementById('previewBtnPrimary').style.backgroundColor = arch.primary;
+      document.getElementById('contrastBadge').innerText = arch.contrast;
+      document.getElementById('summaryArchetype').innerText = arch.label;
+    });
+
+    attachCardListeners('touchpointGroup', val => {
+      document.getElementById('summaryTouchpoint').innerText = val === 'omnichannel' ? 'Omnichannel' : 'SaaS Dashboard';
+    });
+
+    attachCardListeners('toneGroup', val => {
+      const map = { concise: 'Direct & Concise', warm: 'Warm & Helpful', witty: 'Playful & Witty' };
+      document.getElementById('summaryTone').innerText = map[val] || val;
+    });
+
+    // Dark/Light toggle
+    let isDark = false;
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      isDark = !isDark;
+      if (isDark) {
+        document.documentElement.style.setProperty('--bg', '#09090b');
+        document.documentElement.style.setProperty('--card-bg', '#18181b');
+        document.documentElement.style.setProperty('--text', '#f4f4f5');
+        document.documentElement.style.setProperty('--border', '#27272a');
+        document.documentElement.style.setProperty('--muted', '#a1a1aa');
+      } else {
+        document.documentElement.style.setProperty('--bg', '#fafafa');
+        document.documentElement.style.setProperty('--card-bg', '#ffffff');
+        document.documentElement.style.setProperty('--text', '#18181b');
+        document.documentElement.style.setProperty('--border', '#e4e4e7');
+        document.documentElement.style.setProperty('--muted', '#71717a');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bds-surface-bg: #081b29;
+  --bds-surface-card: rgba(17, 46, 66, 0.88);
+  --bds-surface-panel: rgba(17, 46, 66, 0.88);
+  --bds-surface-elevated: rgba(23, 60, 86, 0.94);
+  --bds-border-subtle: rgba(255, 255, 255, 0.16);
+  --bds-border-active: rgba(255, 255, 255, 0.30);
+
+  --bds-text-primary: #f4f4f5;
+  --bds-text-secondary: #a1a1aa;
+  --bds-text-muted: #71717a;
+  --bds-text-inverse: #09090b;
+
+  --bds-color-primary-400: #34d399;
+  --bds-color-primary-500: #10b981;
+  --bds-color-primary-600: #059669;
+
+  --bds-font-heading: 'Times New Roman', Times, Georgia, serif;
+  --bds-font-body: Georgia, 'Times New Roman', Times, serif;
+  --bds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme='light'] {
+  --bds-surface-bg: #fafafa;
+  --bds-surface-card: rgba(255, 255, 255, 0.94);
+  --bds-surface-panel: rgba(255, 255, 255, 0.92);
+  --bds-surface-elevated: #f4f4f5;
+  --bds-border-subtle: #e4e4e7;
+  --bds-border-active: #d4d4d8;
+
+  --bds-text-primary: #09090b;
+  --bds-text-secondary: #52525b;
+  --bds-text-muted: #71717a;
+  --bds-text-inverse: #f4f4f5;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bds-surface-bg);
+  color: var(--bds-text-primary);
+  font-family: var(--bds-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bds-surface-bg);
+  color: var(--bds-text-primary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--bds-font-heading);
+}
+
+.font-mono-tech {
+  font-family: var(--bds-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bds-color-primary-500);
+  outline-offset: 2px;
+}
+
+@keyframes cert-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cert-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cert-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.cert-marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@keyframes oval-spiral-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.oval-spiral-ring {
+  animation: oval-spiral-spin 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-marquee-track,
+  .oval-spiral-ring {
+    animation: none;
+  }
+}

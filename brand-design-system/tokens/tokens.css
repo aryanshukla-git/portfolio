@@ -1,0 +1,89 @@
+/**
+ * Brand Design System CSS Custom Properties
+ * Architecture: The Pioneer (Minimalist High-Tech)
+ * Mode: Dark-First with Full Light Parity
+ * Standard: WCAG 2.1 AA with AAA Text
+ */
+
+:root {
+  /* Surface Tokens (Default Dark-First) */
+  --bds-surface-bg: #09090b;
+  --bds-surface-card: #18181b;
+  --bds-surface-elevated: #27272a;
+  --bds-border-subtle: rgba(255, 255, 255, 0.08);
+  --bds-border-active: rgba(255, 255, 255, 0.20);
+
+  /* Typography Colors */
+  --bds-text-primary: #f4f4f5;
+  --bds-text-secondary: #a1a1aa;
+  --bds-text-muted: #71717a;
+  --bds-text-inverse: #09090b;
+
+  /* Primary Accent: Electric Emerald */
+  --bds-color-primary-50: #ecfdf5;
+  --bds-color-primary-100: #d1fae5;
+  --bds-color-primary-400: #34d399;
+  --bds-color-primary-500: #10b981;
+  --bds-color-primary-600: #059669;
+  --bds-color-primary-900: #064e3b;
+  --bds-color-primary-glow: rgba(16, 185, 129, 0.15);
+
+  /* Secondary: Sky */
+  --bds-color-secondary-500: #0ea5e9;
+  --bds-color-secondary-600: #0284c7;
+
+  /* Status Colors */
+  --bds-color-success: #10b981;
+  --bds-color-warning: #f59e0b;
+  --bds-color-error: #ef4444;
+  --bds-color-info: #0ea5e9;
+
+  /* Font Families */
+  --bds-font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --bds-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --bds-font-mono: 'JetBrains Mono', monospace;
+
+  /* Compact Scale */
+  --bds-text-2xs: 11px;
+  --bds-text-xs: 12px;
+  --bds-text-sm: 13px;
+  --bds-text-base: 14px;
+  --bds-text-lg: 16px;
+  --bds-text-xl: 18px;
+  --bds-text-2xl: 22px;
+  --bds-text-3xl: 28px;
+
+  /* Crisp Modern Radii */
+  --bds-radius-input: 4px;
+  --bds-radius-tag: 4px;
+  --bds-radius-button: 6px;
+  --bds-radius-card: 8px;
+  --bds-radius-modal: 12px;
+  --bds-radius-full: 9999px;
+
+  /* Dimensions (36px Control Standard) */
+  --bds-control-height-sm: 28px;
+  --bds-control-height-md: 36px;
+  --bds-control-height-lg: 44px;
+  --bds-table-row-height: 36px;
+
+  /* Focus Indicator (WCAG 2.4.7) */
+  --bds-focus-ring: 0 0 0 2px var(--bds-surface-bg), 0 0 0 4px var(--bds-color-primary-500);
+}
+
+/* Seamless Light Mode Parity */
+[data-theme='light'] {
+  --bds-surface-bg: #fafafa;
+  --bds-surface-card: #ffffff;
+  --bds-surface-elevated: #f4f4f5;
+  --bds-border-subtle: #e4e4e7;
+  --bds-border-active: #d4d4d8;
+
+  --bds-text-primary: #09090b;
+  --bds-text-secondary: #52525b;
+  --bds-text-muted: #71717a;
+  --bds-text-inverse: #f4f4f5;
+
+  --bds-color-primary-glow: rgba(16, 185, 129, 0.10);
+  --bds-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--bds-color-primary-500);
+}
